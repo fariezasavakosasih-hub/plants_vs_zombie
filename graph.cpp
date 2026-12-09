@@ -116,8 +116,7 @@ bool getMovementNeighbor(const BoardGraph& graph, NodeId fromId, NodeId& toId) {
     if (current == Nil) {
         return false;
     }
-
-    /* ambil edge Movement pertama; edge AttackRange diabaikan */
+    
     for (const EdgeNode* edge = current->firstEdge; edge != Nil;
          edge = edge->nextEdge) {
         if (edge->type == EdgeType::Movement) {
