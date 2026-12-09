@@ -17,7 +17,7 @@ Zombie createZombieData(int id, ZombieType type, int lane) {
         zombie.hp = 5;
         zombie.damage = 1;
     } else {
-        // zombie yang tidak dikena tandai sebagai data tidak valid 
+        // zombie yang tidak dikenal ditandai sebagai data tidak valid 
         zombie.id = -1;
         zombie.active = false;
     }
@@ -43,7 +43,7 @@ Plant createPlantData(int id, PlantType type, int lane, NodeId cellId) {
         plant.hp = 2;
         plant.range = 4;
     } else {
-        // plant yang tidak dikenal tidandai sebagai data yang tidak valid
+        // plant yang tidak dikenal ditandai sebagai data yang tidak valid
         plant.id = -1;
         plant.damage = 0;
         plant.hp = 0;
