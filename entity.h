@@ -57,12 +57,7 @@ struct Cell {
     Plant plant;
 };
 
-/* ======================= KONSTRUKTOR DATA ======================= */
-
-/******** pembentukan data zombie ********/
 Zombie createZombieData(int id, ZombieType type, int lane);
-
-/******** pembentukan data plant ********/
 Plant createPlantData(int id, PlantType type, int lane, NodeId cellId);
 
 #endif // ENTITY_H_INCLUDED
