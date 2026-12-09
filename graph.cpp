@@ -34,14 +34,12 @@ void deallocateEdge(adrEdge& E) {
 }
 
 bool addNode(BoardGraph& graph, infoGraph X) {
-    /* ID node harus unik */
     if (findNode(graph, X.id) != Nil) {
         return false;
     }
 
     adrNode newNode = allocateNode(X);
 
-    /* sisipkan di akhir list node */
     if (graph.firstNode == Nil) {
         graph.firstNode = newNode;
     } else {
@@ -111,4 +109,76 @@ bool addEdge(BoardGraph& graph, NodeId fromId, NodeId toId, EdgeType type) {
     }
 
     return true;
+}
+
+bool getMovementNeighbor(const BoardGraph& graph, NodeId fromId, NodeId& toId) {
+    const GraphNode* current = findNode(graph, fromId);
+    if (current == Nil) {
+        return false;
+    }
+
+    /* ambil edge Movement pertama; edge AttackRange diabaikan */
+    for (const EdgeNode* edge = current->firstEdge; edge != Nil;
+         edge = edge->nextEdge) {
+        if (edge->type == EdgeType::Movement) {
+            toId = edge->toNodeId;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+bool hasAttackRangeEdge(const BoardGraph& graph, NodeId fromId, NodeId targetId) {
+    const GraphNode* current = findNode(graph, fromId);
+    if (current == Nil) {
+        return false;
+    }
+
+    for (const EdgeNode* edge = current->firstEdge; edge != Nil;
+         edge = edge->nextEdge) {
+        if (edge->toNodeId == targetId &&
+            edge->type == EdgeType::AttackRange) {
+            return true;
+        }
+    }
+    return false;
+}
+
+NodeId cellId(int lane, int column) {
+    if (lane < 1 || lane > NUM_LANES ||
+        column < 1 || column > CELLS_PER_LANE) {
+        return -1;
+    }
+    return 1 + (lane - 1) * CELLS_PER_LANE + (column - 1);
+}
+
+int getNextNode(const BoardGraph& graph, NodeId currentId) {
+    NodeId nextId = -1;
+    return getMovementNeighbor(graph, currentId, nextId) ? nextId : -1;
+}
+
+void traverseLane(const BoardGraph& graph, int laneNumber) {
+    int currentId = cellId(laneNumber, 1);
+    cout << "Spawn";
+
+    for (int step = 0; step <= CELLS_PER_LANE; step++) {
+        const GraphNode* current = findNode(graph, currentId);
+        if (current == Nil) {
+            break;
+        }
+
+        if (current->info.isHouse) {
+            cout << " -> [HOUSE]";
+            break;
+        }
+
+        cout << " -> Cell " << current->info.id;
+        currentId = getNextNode(graph, currentId);
+        if (currentId == -1) {
+            break;
+        }
+    }
+
+    cout << endl;
 }
