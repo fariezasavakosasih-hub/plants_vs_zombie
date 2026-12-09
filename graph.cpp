@@ -182,3 +182,31 @@ void traverseLane(const BoardGraph& graph, int laneNumber) {
 
     cout << endl;
 }
+
+void displayGraph(const BoardGraph& graph) {
+    cout << "\n=== JALUR GRAPH ===" << endl;
+    for (int lane = 1; lane <= NUM_LANES; lane++) {
+        cout << "Lane " << lane << ": ";
+        traverseLane(graph, lane);
+    }
+}
+
+void clearGraph(BoardGraph& graph) {
+    adrNode current = graph.firstNode;
+
+    while (current != Nil) {
+        adrNode nextNode = current->nextNode;
+        adrEdge edge = current->firstEdge;
+        
+        while (edge != Nil) {
+            adrEdge nextEdge = edge->nextEdge;
+            deallocateEdge(edge);
+            edge = nextEdge;
+        }
+
+        deallocateNode(current);
+        current = nextNode;
+    }
+
+    graph.firstNode = Nil;
+}
